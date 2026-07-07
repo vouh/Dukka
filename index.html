@@ -3,336 +3,230 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Mosh Delivery Platform — Client Report</title>
+<title>Duuka Delivery Platform — Client Report</title>
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1A7A4A;--green2:#25A865;--gold:#D4A017;--purple:#A890FF;
+  --red:#E05A5A;--dark:#0F1A14;--slate:#1C2B20;--text:#F2F7F4;
+  --muted:#8EAD99;--card:rgba(255,255,255,0.055);--border:rgba(255,255,255,0.09);
+  --trans:0.50s cubic-bezier(.4,0,.2,1);
+}
+html.light{
+  --dark:#EFF4F1;--slate:#DBE6DF;--text:#0F1A14;--muted:#4A6E5A;
+  --card:rgba(0,0,0,0.042);--border:rgba(0,0,0,0.09);--green2:#178A50;
+  --gold:#9A6E00;--purple:#6B4FCF;
+}
+html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var(--dark);color:var(--text);overflow:hidden;user-select:none;transition:background .4s,color .4s}
+#deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:68px 56px 86px;opacity:0;pointer-events:none;
+  transform:translateX(56px);
+  transition:opacity var(--trans),transform var(--trans),background .4s;
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0)}
+.slide.ex-l{opacity:0;transform:translateX(-56px)}
+.slide.ex-r{opacity:0;transform:translateX(56px)}
+.slide.ctr{text-align:center}
+.bg-a{background:radial-gradient(ellipse at 28% 58%,#0D3320 0%,var(--dark) 66%)}
+.bg-b{background:radial-gradient(ellipse at 72% 28%,#0B2E1A 0%,var(--dark) 66%)}
+.bg-c{background:radial-gradient(ellipse at 18% 72%,#162A0A 0%,var(--dark) 66%)}
+.bg-d{background:radial-gradient(ellipse at 78% 42%,#0F1E2A 0%,var(--dark) 66%)}
+.bg-e{background:radial-gradient(ellipse at 38% 28%,#1A0D2E 0%,var(--dark) 66%)}
+.bg-f{background:radial-gradient(ellipse at 62% 78%,#2A1A08 0%,var(--dark) 66%)}
+html.light .bg-a{background:radial-gradient(ellipse at 28% 58%,#BEE3D0 0%,var(--dark) 66%)}
+html.light .bg-b{background:radial-gradient(ellipse at 72% 28%,#C8E8D2 0%,var(--dark) 66%)}
+html.light .bg-c{background:radial-gradient(ellipse at 18% 72%,#D2EBC4 0%,var(--dark) 66%)}
+html.light .bg-d{background:radial-gradient(ellipse at 78% 42%,#C4D4EC 0%,var(--dark) 66%)}
+html.light .bg-e{background:radial-gradient(ellipse at 38% 28%,#DACCEE 0%,var(--dark) 66%)}
+html.light .bg-f{background:radial-gradient(ellipse at 62% 78%,#EAD9C2 0%,var(--dark) 66%)}
 
-:root {
-  --green:  #1A7A4A;
-  --green2: #25A865;
-  --gold:   #D4A017;
-  --purple: #A890FF;
-  --red:    #E05A5A;
-  --dark:   #0F1A14;
-  --slate:  #1C2B20;
-  --text:   #F2F7F4;
-  --muted:  #8EAD99;
-  --card:   rgba(255,255,255,0.055);
-  --border: rgba(255,255,255,0.09);
-  --trans:  0.50s cubic-bezier(.4,0,.2,1);
-}
-html.light {
-  --dark:   #EFF4F1;
-  --slate:  #DBE6DF;
-  --text:   #0F1A14;
-  --muted:  #4A6E5A;
-  --card:   rgba(0,0,0,0.042);
-  --border: rgba(0,0,0,0.09);
-  --green2: #178A50;
-  --gold:   #9A6E00;
-  --purple: #6B4FCF;
-}
+.eye{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green2);margin-bottom:10px}
+h1{font-size:clamp(34px,4.6vw,60px);font-weight:800;line-height:1.1}
+h2{font-size:clamp(26px,3.2vw,42px);font-weight:800;line-height:1.15}
+h3{font-size:clamp(15px,1.6vw,18px);font-weight:700}
+p{font-size:clamp(14px,1.4vw,16px);color:var(--muted);line-height:1.7}
+.sub{margin-top:10px;max-width:700px}
+.ac{color:var(--green2)}.gd{color:var(--gold)}.pu{color:var(--purple)}
+strong{font-weight:700;color:var(--text)}
 
-html, body {
-  height: 100%;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background: var(--dark);
-  color: var(--text);
-  overflow: hidden;
-  user-select: none;
-  transition: background .4s, color .4s;
-}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;width:100%;margin-top:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;margin-top:20px}
 
-#deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px 20px;transition:transform .18s,border-color .18s,background .4s}
+.card:hover{transform:translateY(-2px);border-color:var(--green2)}
+.card h3{margin-bottom:7px}.card p{font-size:14px}
+.card .ci{font-size:26px;margin-bottom:10px;display:block}
+.hi-g{border-color:var(--green2);background:rgba(26,122,74,.09)}
+.hi-o{border-color:var(--gold);background:rgba(212,160,23,.07)}
+.hi-p{border-color:var(--purple);background:rgba(168,144,255,.07)}
 
-.slide {
-  position: absolute; inset: 0;
-  display: flex; flex-direction: column;
-  justify-content: center; align-items: flex-start;
-  padding: 68px 56px 86px;
-  opacity: 0; pointer-events: none;
-  transform: translateX(56px);
-  transition: opacity var(--trans), transform var(--trans), background .4s;
-}
-.slide.active  { opacity: 1; pointer-events: all; transform: translateX(0); }
-.slide.ex-l    { opacity: 0; transform: translateX(-56px); }
-.slide.ex-r    { opacity: 0; transform: translateX( 56px); }
-.slide.ctr     { align-items: center; text-align: center; }
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.tl{background:rgba(26,122,74,.22);color:var(--green2);border:1px solid var(--green2)}
+.t2{background:rgba(212,160,23,.16);color:var(--gold);border:1px solid var(--gold)}
+.t3{background:rgba(168,144,255,.16);color:var(--purple);border:1px solid var(--purple)}
+.tx{background:rgba(180,180,180,.1);color:var(--muted);border:1px solid var(--muted)}
 
-/* backgrounds */
-.bg-a { background: radial-gradient(ellipse at 28% 58%, #0D3320 0%, var(--dark) 66%); }
-.bg-b { background: radial-gradient(ellipse at 72% 28%, #0B2E1A 0%, var(--dark) 66%); }
-.bg-c { background: radial-gradient(ellipse at 18% 72%, #162A0A 0%, var(--dark) 66%); }
-.bg-d { background: radial-gradient(ellipse at 78% 42%, #0F1E2A 0%, var(--dark) 66%); }
-.bg-e { background: radial-gradient(ellipse at 38% 28%, #1A0D2E 0%, var(--dark) 66%); }
-.bg-f { background: radial-gradient(ellipse at 62% 78%, #2A1A08 0%, var(--dark) 66%); }
-html.light .bg-a { background: radial-gradient(ellipse at 28% 58%, #BEE3D0 0%, var(--dark) 66%); }
-html.light .bg-b { background: radial-gradient(ellipse at 72% 28%, #C8E8D2 0%, var(--dark) 66%); }
-html.light .bg-c { background: radial-gradient(ellipse at 18% 72%, #D2EBC4 0%, var(--dark) 66%); }
-html.light .bg-d { background: radial-gradient(ellipse at 78% 42%, #C4D4EC 0%, var(--dark) 66%); }
-html.light .bg-e { background: radial-gradient(ellipse at 38% 28%, #DACCEE 0%, var(--dark) 66%); }
-html.light .bg-f { background: radial-gradient(ellipse at 62% 78%, #EAD9C2 0%, var(--dark) 66%); }
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:6px 14px;font-size:13px;font-weight:600;transition:background .4s,border-color .4s}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 
-/* ── TYPOGRAPHY ── */
-.eye {
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--green2); margin-bottom: 10px;
-}
-h1  { font-size: clamp(34px, 4.6vw, 60px); font-weight: 800; line-height: 1.1; }
-h2  { font-size: clamp(26px, 3.2vw, 42px); font-weight: 800; line-height: 1.15; }
-h3  { font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; }
-p   { font-size: clamp(14px, 1.4vw, 16px); color: var(--muted); line-height: 1.7; }
-.sub { margin-top: 10px; max-width: 700px; }
-.ac  { color: var(--green2); }
-.gd  { color: var(--gold); }
-.pu  { color: var(--purple); }
-strong { font-weight: 700; color: var(--text); }
+.note{font-size:13.5px;color:var(--muted);line-height:1.65;padding:11px 15px;background:var(--card);border-radius:10px;border-left:3px solid var(--green2);margin-top:10px;transition:background .4s}
+.note.o{border-left-color:var(--gold)}.note.p{border-left-color:var(--purple)}
 
-/* ── GRID ── */
-.g2 { display: grid; grid-template-columns: 1fr 1fr;       gap: 14px; width: 100%; margin-top: 20px; }
-.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr;   gap: 14px; width: 100%; margin-top: 20px; }
-.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; width: 100%; margin-top: 20px; }
+.steps{display:flex;width:100%;margin-top:22px;position:relative}
+.steps::before{content:'';position:absolute;top:24px;left:34px;right:34px;height:2px;background:linear-gradient(90deg,var(--green2),var(--gold));z-index:0}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.sn{width:48px;height:48px;border-radius:50%;background:var(--slate);border:2px solid var(--green2);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--green2);margin-bottom:10px;transition:background .4s,border-color .4s}
+.sn.o{border-color:var(--gold);color:var(--gold)}
+.sl{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:4px}
+.sd{font-size:12px;color:var(--muted);line-height:1.5;padding:0 3px}
 
-/* ── CARD ── */
-.card {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 13px; padding: 18px 20px;
-  transition: transform .18s, border-color .18s, background .4s;
-}
-.card:hover { transform: translateY(-2px); border-color: var(--green2); }
-.card h3 { margin-bottom: 7px; }
-.card p  { font-size: 14px; }
-.card .ci { font-size: 26px; margin-bottom: 10px; display: block; }
-.hi-g { border-color: var(--green2); background: rgba(26,122,74,.09); }
-.hi-o { border-color: var(--gold);   background: rgba(212,160,23,.07); }
-.hi-p { border-color: var(--purple); background: rgba(168,144,255,.07); }
+.fi{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:11px;margin-bottom:8px;transition:background .4s,border-color .4s}
+.fi:hover{border-color:var(--green2)}
+.fi .fii{font-size:18px;flex-shrink:0;margin-top:1px}
+.fi strong{display:block;font-size:14px;margin-bottom:2px}
+.fi span{font-size:13px;color:var(--muted);line-height:1.5}
 
-/* ── TAG ── */
-.tag {
-  display: inline-block; font-size: 10px; font-weight: 700;
-  letter-spacing: 1.5px; text-transform: uppercase;
-  padding: 3px 10px; border-radius: 20px;
-}
-.tl { background: rgba(26,122,74,.22);   color: var(--green2); border: 1px solid var(--green2); }
-.t2 { background: rgba(212,160,23,.16);  color: var(--gold);   border: 1px solid var(--gold); }
-.t3 { background: rgba(168,144,255,.16); color: var(--purple); border: 1px solid var(--purple); }
-.tx { background: rgba(180,180,180,.1);  color: var(--muted);  border: 1px solid var(--muted); }
+.perm{width:100%;border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-top:16px}
+.perm-h{display:grid;grid-template-columns:2.3fr 1fr 1fr 1fr 1fr;background:var(--slate);padding:10px 16px;transition:background .4s}
+.perm-h span{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green2)}
+.perm-r{display:grid;grid-template-columns:2.3fr 1fr 1fr 1fr 1fr;padding:10px 16px;border-top:1px solid rgba(127,127,127,.07);transition:background .15s}
+.perm-r:hover{background:var(--card)}
+.perm-r span{font-size:13px;color:var(--muted);display:flex;align-items:center}
+.perm-r span:first-child{color:var(--text);font-weight:600}
+.y{color:var(--green2)!important;font-weight:700}.n{color:var(--red)!important}.lm{color:var(--gold)!important;font-weight:700}
 
-/* ── PILL ── */
-.pill {
-  display: inline-flex; align-items: center; gap: 7px;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 50px; padding: 6px 14px; font-size: 13px; font-weight: 600;
-  transition: background .4s, border-color .4s;
-}
-.pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.dt{width:100%;border-collapse:collapse}
+.dt th{text-align:left;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green2);padding:9px 13px;border-bottom:1px solid var(--border)}
+.dt td{padding:9px 13px;font-size:13.5px;color:var(--muted);border-bottom:1px solid rgba(127,127,127,.05);vertical-align:top;line-height:1.55}
+.dt td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+.dt tr:hover td{background:var(--card)}
 
-/* ── NOTE ── */
-.note {
-  font-size: 13.5px; color: var(--muted); line-height: 1.65;
-  padding: 11px 15px; background: var(--card); border-radius: 10px;
-  border-left: 3px solid var(--green2); margin-top: 10px;
-  transition: background .4s;
-}
-.note.o { border-left-color: var(--gold); }
-.note.p { border-left-color: var(--purple); }
+.ph-row{display:grid;grid-template-columns:148px 1fr 96px;align-items:start;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-top:12px;transition:border-color .2s,background .4s}
+.ph-row:hover{border-color:var(--green2)}
+.ph-name{font-weight:700;font-size:14px;margin-top:6px}
+.ph-bar{height:3px;border-radius:2px;margin-top:7px}
+.ph-desc{font-size:13.5px;color:var(--muted);line-height:1.6}
+.ph-dur{font-size:13px;font-weight:700;color:var(--gold);text-align:right;padding-top:2px;white-space:nowrap}
 
-/* ── STEP TRACK ── */
-.steps { display: flex; width: 100%; margin-top: 22px; position: relative; }
-.steps::before {
-  content: ''; position: absolute; top: 24px; left: 34px; right: 34px;
-  height: 2px; background: linear-gradient(90deg, var(--green2), var(--gold)); z-index: 0;
-}
-.step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; z-index: 1; }
-.sn {
-  width: 48px; height: 48px; border-radius: 50%;
-  background: var(--slate); border: 2px solid var(--green2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px; font-weight: 800; color: var(--green2); margin-bottom: 10px;
-  transition: background .4s, border-color .4s;
-}
-.sn.o { border-color: var(--gold); color: var(--gold); }
-.sl { font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-.sd { font-size: 12px; color: var(--muted); line-height: 1.5; padding: 0 3px; }
+.dg{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:20px}
+.dg-item{display:flex;align-items:flex-start;gap:13px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;transition:background .4s,border-color .4s}
+.dg-item:hover{border-color:var(--green2)}
+.dg-n{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.dg-item strong{display:block;font-size:14.5px;margin-bottom:3px}
+.dg-item span{font-size:13px;color:var(--muted);line-height:1.5}
 
-/* ── FEAT ITEM (fi) ── */
-.fi {
-  display: flex; align-items: flex-start; gap: 11px;
-  padding: 11px 14px; background: var(--card); border: 1px solid var(--border);
-  border-radius: 11px; margin-bottom: 8px;
-  transition: background .4s, border-color .4s;
-}
-.fi:hover { border-color: var(--green2); }
-.fi .fii   { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-.fi strong { display: block; font-size: 14px; margin-bottom: 2px; }
-.fi span   { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.resp{width:100%;border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-top:16px}
+.resp-h{display:grid;grid-template-columns:2fr 1fr 1.2fr;background:var(--slate);padding:9px 15px;transition:background .4s}
+.resp-h span{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--green2)}
+.resp-r{display:grid;grid-template-columns:2fr 1fr 1.2fr;padding:9px 15px;border-top:1px solid rgba(127,127,127,.07);transition:background .15s}
+.resp-r:hover{background:var(--card)}
+.resp-r span{font-size:13px;color:var(--muted);line-height:1.45}
+.resp-r span:first-child{color:var(--text);font-weight:600}
 
-/* ── PERMISSION TABLE ── */
-.perm { width: 100%; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; margin-top: 16px; transition: border-color .4s; }
-.perm-h { display: grid; grid-template-columns: 2.3fr 1fr 1fr 1fr 1fr; background: var(--slate); padding: 10px 16px; transition: background .4s; }
-.perm-h span { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green2); }
-.perm-r { display: grid; grid-template-columns: 2.3fr 1fr 1fr 1fr 1fr; padding: 10px 16px; border-top: 1px solid rgba(127,127,127,.07); transition: background .15s; }
-.perm-r:hover { background: var(--card); }
-.perm-r span { font-size: 13px; color: var(--muted); display: flex; align-items: center; }
-.perm-r span:first-child { color: var(--text); font-weight: 600; }
-.y  { color: var(--green2) !important; font-weight: 700; }
-.n  { color: var(--red)    !important; }
-.lm { color: var(--gold)   !important; font-weight: 700; }
+.c-logo{width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 26px;box-shadow:0 0 60px rgba(37,168,101,.38)}
+.c-meta{display:flex;border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:620px;margin:28px auto 0}
+.c-meta-item{flex:1;padding:14px 18px;border-right:1px solid var(--border)}
+.c-meta-item:last-child{border-right:none}
+.c-meta-item .cl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.c-meta-item .cv{font-size:14.5px;font-weight:700;color:var(--text)}
+.c-stats{display:flex;gap:40px;justify-content:center;margin-top:30px}
+.cs .cv{font-size:34px;font-weight:900;color:var(--green2);line-height:1}
+.cs .cl{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:7px 16px;font-size:13px;font-weight:600}
+.chip .ld{width:7px;height:7px;border-radius:50%;background:var(--green2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.chip-row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:22px}
 
-/* ── DATA TABLE ── */
-.dt { width: 100%; border-collapse: collapse; }
-.dt th {
-  text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--green2); padding: 9px 13px;
-  border-bottom: 1px solid var(--border);
-}
-.dt td {
-  padding: 9px 13px; font-size: 13.5px; color: var(--muted);
-  border-bottom: 1px solid rgba(127,127,127,.05); vertical-align: top; line-height: 1.55;
-}
-.dt td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
-.dt tr:hover td { background: var(--card); }
+.chart-wrap{position:relative;width:100%}
 
-/* ── PHASE ROWS ── */
-.ph-row {
-  display: grid; grid-template-columns: 148px 1fr 96px;
-  align-items: start; gap: 18px;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; padding: 16px 20px; margin-top: 12px;
-  transition: border-color .2s, background .4s;
-}
-.ph-row:hover { border-color: var(--green2); }
-.ph-name { font-weight: 700; font-size: 14px; margin-top: 6px; }
-.ph-bar  { height: 3px; border-radius: 2px; margin-top: 7px; }
-.ph-desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
-.ph-dur  { font-size: 13px; font-weight: 700; color: var(--gold); text-align: right; padding-top: 2px; white-space: nowrap; }
-
-/* ── DECISION LIST ── */
-.dg { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 20px; }
-.dg-item {
-  display: flex; align-items: flex-start; gap: 13px;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; padding: 14px 18px;
-  transition: background .4s, border-color .4s;
-}
-.dg-item:hover { border-color: var(--green2); }
-.dg-n {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: var(--green); color: #fff; font-weight: 800; font-size: 13px;
-  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-}
-.dg-item strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
-.dg-item span   { font-size: 13px; color: var(--muted); line-height: 1.5; }
-
-/* ── RESP TABLE ── */
-.resp { width: 100%; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; margin-top: 16px; }
-.resp-h { display: grid; grid-template-columns: 2fr 1fr 1.2fr; background: var(--slate); padding: 9px 15px; transition: background .4s; }
-.resp-h span { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green2); }
-.resp-r { display: grid; grid-template-columns: 2fr 1fr 1.2fr; padding: 9px 15px; border-top: 1px solid rgba(127,127,127,.07); transition: background .15s; }
-.resp-r:hover { background: var(--card); }
-.resp-r span { font-size: 13px; color: var(--muted); line-height: 1.45; }
-.resp-r span:first-child { color: var(--text); font-weight: 600; }
-
-/* ── COVER ── */
-.c-logo {
-  width: 70px; height: 70px; border-radius: 20px;
-  background: linear-gradient(135deg, var(--green), var(--green2));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 36px; margin: 0 auto 26px;
-  box-shadow: 0 0 60px rgba(37,168,101,.38);
-}
-.c-meta {
-  display: flex; border: 1px solid var(--border); border-radius: 12px;
-  overflow: hidden; max-width: 620px; margin: 28px auto 0;
-}
-.c-meta-item { flex: 1; padding: 14px 18px; border-right: 1px solid var(--border); }
-.c-meta-item:last-child { border-right: none; }
-.c-meta-item .cl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
-.c-meta-item .cv { font-size: 14.5px; font-weight: 700; color: var(--text); }
-.c-stats { display: flex; gap: 40px; justify-content: center; margin-top: 30px; }
-.cs .cv { font-size: 34px; font-weight: 900; color: var(--green2); line-height: 1; }
-.cs .cl { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 7px;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 50px; padding: 7px 16px; font-size: 13px; font-weight: 600;
-}
-.chip .ld { width: 7px; height: 7px; border-radius: 50%; background: var(--green2); animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
-.chip-row { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
-
-/* ── CONTROLS ── */
-#progress {
-  position: fixed; top: 0; left: 0; height: 3px;
-  background: linear-gradient(90deg, var(--green2), var(--gold));
-  transition: width var(--trans); z-index: 300;
-}
-#logo-bar {
-  position: fixed; top: 20px; left: 32px;
-  display: flex; align-items: center; gap: 10px; z-index: 200;
-}
-#logo-bar .lm {
-  width: 33px; height: 33px; border-radius: 9px;
-  background: linear-gradient(135deg, var(--green), var(--green2));
-  display: flex; align-items: center; justify-content: center; font-size: 17px;
-}
-#logo-bar .lt { font-size: 13px; font-weight: 800; color: var(--text); transition: color .4s; }
-#logo-bar .lt span { color: var(--green2); }
-#slide-num { position: fixed; top: 24px; right: 32px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 1px; z-index: 200; transition: color .4s; }
-#controls {
-  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 18px;
-  background: rgba(15,26,20,.87); backdrop-filter: blur(18px);
-  border: 1px solid var(--border); border-radius: 50px; padding: 8px 16px; z-index: 200;
-  transition: background .4s, border-color .4s;
-}
-html.light #controls { background: rgba(239,244,241,.90); }
-.arr {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--border); background: var(--card);
-  color: var(--text); font-size: 16px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: background .2s, border-color .2s, transform .1s, color .4s;
-}
-.arr:hover  { background: var(--green); border-color: var(--green2); color: #fff; }
-.arr:active { transform: scale(.9); }
-.arr:disabled { opacity: .22; pointer-events: none; }
-#counter { font-size: 13.5px; font-weight: 700; color: var(--muted); min-width: 54px; text-align: center; transition: color .4s; }
-#counter em { color: var(--green2); font-style: normal; }
-#dots { display: flex; gap: 5px; align-items: center; }
-.dot { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--border); cursor: pointer; transition: background .2s, transform .2s; }
-.dot.on { background: var(--green2); transform: scale(1.5); }
-#tbtn {
-  position: fixed; top: 18px; right: 120px; z-index: 200;
-  display: flex; align-items: center; gap: 7px;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 50px; padding: 5px 13px; cursor: pointer;
-  font-size: 12px; font-weight: 700; color: var(--text);
-  backdrop-filter: blur(10px);
-  transition: background .2s, border-color .2s, color .4s;
-}
-#tbtn:hover { border-color: var(--green2); background: rgba(37,168,101,.1); }
-.tt { width: 30px; height: 17px; border-radius: 9px; background: var(--green); position: relative; transition: background .3s; flex-shrink: 0; }
-.th { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: left .3s cubic-bezier(.4,0,.2,1); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
-html.light .th { left: 15px; }
-#khint { position: fixed; bottom: 80px; right: 32px; font-size: 10.5px; color: var(--muted); opacity: .4; letter-spacing: 1px; }
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width var(--trans);z-index:300}
+#logo-bar{position:fixed;top:20px;left:32px;display:flex;align-items:center;gap:10px;z-index:200}
+#logo-bar .lm{width:33px;height:33px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--green2));display:flex;align-items:center;justify-content:center;font-size:17px}
+#logo-bar .lt{font-size:13px;font-weight:800;color:var(--text);transition:color .4s}
+#logo-bar .lt span{color:var(--green2)}
+#slide-num{position:fixed;top:24px;right:32px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1px;z-index:200;transition:color .4s}
+#controls{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;background:rgba(15,26,20,.87);backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:50px;padding:8px 16px;z-index:200;transition:background .4s,border-color .4s}
+html.light #controls{background:rgba(239,244,241,.90)}
+.arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,transform .1s,color .4s}
+.arr:hover{background:var(--green);border-color:var(--green2);color:#fff}
+.arr:active{transform:scale(.9)}
+.arr:disabled{opacity:.22;pointer-events:none}
+#counter{font-size:13.5px;font-weight:700;color:var(--muted);min-width:54px;text-align:center;transition:color .4s}
+#counter em{color:var(--green2);font-style:normal}
+#dots{display:flex;gap:5px;align-items:center}
+.dot{width:6.5px;height:6.5px;border-radius:50%;background:var(--border);cursor:pointer;transition:background .2s,transform .2s}
+.dot.on{background:var(--green2);transform:scale(1.5)}
+#tbtn{position:fixed;top:18px;right:120px;z-index:200;display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:5px 13px;cursor:pointer;font-size:12px;font-weight:700;color:var(--text);backdrop-filter:blur(10px);transition:background .2s,border-color .2s,color .4s}
+#tbtn:hover{border-color:var(--green2);background:rgba(37,168,101,.1)}
+.tt{width:30px;height:17px;border-radius:9px;background:var(--green);position:relative;transition:background .3s;flex-shrink:0}
+.th{position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .3s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+html.light .th{left:15px}
+#khint{position:fixed;bottom:80px;right:32px;font-size:10.5px;color:var(--muted);opacity:.4;letter-spacing:1px}
 
 .card,.fi,.note,.perm,.perm-h,.perm-r,.resp,.resp-h,.resp-r,.ph-row,
 .dg-item,.dt td,.dt th,.chip,.pill,h2,h3,p,span,strong,
-#logo-bar,#slide-num,#tbtn,#controls { transition: background .4s, color .4s, border-color .4s; }
+#logo-bar,#slide-num,#tbtn,#controls{transition:background .4s,color .4s,border-color .4s}
 
-@media (max-width: 860px) {
-  .slide { padding: 64px 22px 82px; }
-  .g4 { grid-template-columns: 1fr 1fr; }
-  .g3 { grid-template-columns: 1fr 1fr; }
-  .g2 { grid-template-columns: 1fr; }
-  .steps { flex-wrap: wrap; } .steps::before { display: none; }
+.phone-mock{
+  width:100%;height:auto;
+  filter:drop-shadow(0 28px 70px rgba(37,168,101,.4)) drop-shadow(0 6px 20px rgba(0,0,0,.5));
+  animation:float 5s ease-in-out infinite;
+  display:block;margin:0 auto;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+/* Feature callout (slide 2) */
+.fcol { display:flex;flex-direction:column;justify-content:center;gap:0; }
+.fc {
+  display:flex;flex-direction:column;gap:4px;
+  padding:14px 20px;border-radius:14px;
+  background:var(--card);border:1px solid var(--border);
+  transition:background .4s,border-color .4s;
+}
+.fc:hover { border-color:var(--green2); }
+.fc.r { text-align:right; }
+.fc .fci { font-size:22px;margin-bottom:4px; }
+.fc strong { font-size:15px;color:var(--text);display:block;font-weight:700; }
+.fc p { font-size:13px;color:var(--muted);line-height:1.6;margin:0; }
+.fc-divider { height:1px;background:var(--border);margin:10px 0;transition:background .4s; }
+
+/* Compact feature list */
+.fl{list-style:none;display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.fli{padding:5px 10px;font-size:13px;color:var(--muted);border-left:2px solid rgba(37,168,101,.35);line-height:1.45;border-radius:0 6px 6px 0;transition:background .15s,border-color .15s}
+.fli:hover{background:var(--card);border-left-color:var(--green2)}
+.fli strong{color:var(--text);font-weight:600}
+.fli.g{border-left-color:rgba(37,168,101,.5)}
+.fli.o{border-left-color:rgba(212,160,23,.5)}
+.fli.p{border-left-color:rgba(168,144,255,.5)}
+.fli.x{border-left-color:rgba(150,150,150,.3)}
+
+/* glow ring behind phone */
+.phone-ring {
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.phone-ring::before {
+  content:'';position:absolute;
+  width:160%;height:160%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(37,168,101,.15) 0%,transparent 68%);
+  pointer-events:none;
+}
+@media(max-width:860px){
+  .slide{padding:64px 22px 82px}
+  .g4{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+  .steps{flex-wrap:wrap}.steps::before{display:none}
+  .phone-mock{max-width:150px}
 }
 </style>
 </head>
 <body>
 <div id="progress"></div>
-<div id="logo-bar"><div class="lm">🥬</div><div class="lt">Mosh <span>Platform</span></div></div>
+<div id="logo-bar"><div class="lm">🥬</div><div class="lt">Duuka <span>Platform</span></div></div>
 <div id="slide-num"></div>
 <button id="tbtn" title="T = toggle theme">
   <span id="tic">🌙</span><div class="tt"><div class="th"></div></div><span id="tlb">Dark</span>
@@ -340,489 +234,439 @@ html.light .th { left: 15px; }
 
 <div id="deck">
 
-<!-- ══════════════════════════
-     01 · COVER
-══════════════════════════ -->
-<section class="slide bg-a ctr active" id="s1">
-  <div style="max-width:660px; width:100%;">
-    <div class="c-logo">🥬</div>
-    <div class="eye" style="text-align:center;">Client Report · July 2026</div>
-    <h1>Mosh Delivery<br/><span class="ac">Platform</span></h1>
-    <p style="text-align:center; margin-top:12px; font-size:16px; max-width:500px; margin-left:auto; margin-right:auto; color:var(--muted);">How the system works, how its data makes the business smarter, and what the full scope delivers.</p>
-    <div class="c-meta">
-      <div class="c-meta-item"><div class="cl">Prepared for</div><div class="cv">Mosh (owner)</div></div>
-      <div class="c-meta-item"><div class="cl">Prepared by</div><div class="cv">GlobalSolutions</div></div>
-      <div class="c-meta-item"><div class="cl">Date</div><div class="cv">July 2026</div></div>
-      <div class="c-meta-item"><div class="cl">Basis</div><div class="cv" style="font-size:13px;">Planning proposal &amp; technical scope</div></div>
+<!-- 01 COVER -->
+<section class="slide bg-a active" id="s1">
+  <div style="width:100%;max-width:1060px;display:flex;align-items:center;gap:52px;">
+    <!-- Left: cover text -->
+    <div style="flex:1;text-align:left;">
+      <div class="c-logo" style="margin:0 0 22px;">🥬</div>
+      <div class="eye">Client Report · July 2026</div>
+      <h1>Duuka Delivery<br/><span class="ac">Platform</span></h1>
+      <p style="margin-top:12px;font-size:16px;max-width:480px;">How the system works, how its data makes the business smarter, and what the full scope delivers.</p>
+      <div class="c-meta" style="margin:24px 0 0;max-width:540px;">
+        <div class="c-meta-item"><div class="cl">Prepared for</div><div class="cv">Duuka (owner)</div></div>
+        <div class="c-meta-item"><div class="cl">Prepared by</div><div class="cv">GlobalSolutions</div></div>
+        <div class="c-meta-item"><div class="cl">Date</div><div class="cv">July 2026</div></div>
+      </div>
+      <div class="c-stats" style="justify-content:flex-start;gap:28px;margin-top:22px;">
+        <div class="cs"><div class="cv">4</div><div class="cl">Workspaces</div></div>
+        <div class="cs"><div class="cv ac">1</div><div class="cl">Codebase</div></div>
+        <div class="cs"><div class="cv">26</div><div class="cl">Launch features</div></div>
+        <div class="cs"><div class="cv">4</div><div class="cl">Build phases</div></div>
+      </div>
     </div>
-    <div class="c-stats">
-      <div class="cs"><div class="cv">4</div><div class="cl">Workspaces</div></div>
-      <div class="cs"><div class="cv ac">1</div><div class="cl">Codebase</div></div>
-      <div class="cs"><div class="cv">26</div><div class="cl">Launch features</div></div>
-      <div class="cs"><div class="cv">4</div><div class="cl">Build phases</div></div>
+    <!-- Right: phone mockup -->
+    <div style="flex:0 0 260px;" class="phone-ring">
+      <img src="pic.png" class="phone-mock" style="max-width:250px;" alt="Duuka app on phone"/>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     02 · WHAT IS BEING BUILT
-══════════════════════════ -->
+<!-- 02 WHAT IS BEING BUILT -->
 <section class="slide bg-b" id="s2">
-  <div style="width:100%; max-width:1080px;">
-    <div class="eye">Section 1 — What is being built</div>
-    <h2>One app. Four workspaces.<br/><span class="ac">One shared truth.</span></h2>
-    <p class="sub">A London-first platform for authentic, hard-to-source specialist products — Ugandan-origin produce at launch, for African, Caribbean and diaspora customers. <strong>One application, one backend, one database.</strong> Your role decides what you see and what you can do — enforced by the database, not just hidden buttons.</p>
-    <div class="g4">
-      <div class="card hi-g">
-        <span class="ci">🛒</span>
-        <h3>Customer Shop</h3>
-        <p>Mobile-first web shop. Browse, build baskets, pay, track deliveries. Installable on a phone home screen — no app store needed.</p>
-      </div>
-      <div class="card">
-        <span class="ci">📦</span>
-        <h3>Fulfilment Dashboard</h3>
-        <p>Used at the storage site. Receive stock, work the pick list, handle substitutions, label bags, confirm van loads.</p>
-      </div>
-      <div class="card">
-        <span class="ci">🚐</span>
-        <h3>Driver Dashboard</h3>
-        <p>Used on the road. Today's route, stop-by-stop navigation, masked customer contact, proof of delivery capture.</p>
-      </div>
-      <div class="card">
-        <span class="ci">⚙️</span>
-        <h3>Operations Console</h3>
-        <p>Mosh's control room. Products, prices, zones, slots, route builder, refund queue, dashboards. No developer needed to make changes.</p>
-      </div>
+  <div style="width:100%;max-width:1100px;">
+    <!-- Top heading centred -->
+    <div style="text-align:center;margin-bottom:22px;">
+      <div class="eye">Section 1 — What is being built</div>
+      <h2>One app. Four workspaces.<br/><span class="ac">One shared truth.</span></h2>
     </div>
-    <div class="pill-row">
+    <!-- 3-column: callouts | phone | callouts -->
+    <div style="display:grid;grid-template-columns:1fr 340px 1fr;gap:28px;align-items:center;">
+
+      <!-- LEFT callouts (right-aligned, pointing toward phone) -->
+      <div class="fcol" style="gap:12px;">
+        <div class="fc r">
+          <span class="fci">🛒</span>
+          <strong>Customer Shop</strong>
+          <p>Mobile-first web shop — browse, build a basket, pay and track deliveries. Installs straight to the phone home screen, no app store needed.</p>
+        </div>
+        <div class="fc-divider"></div>
+        <div class="fc r">
+          <span class="fci">📦</span>
+          <strong>Fulfilment Dashboard</strong>
+          <p>Used at the storage site. Receive stock, work the pick list, handle substitutions, label bags and confirm van loads.</p>
+        </div>
+      </div>
+
+      <!-- CENTRE phone -->
+      <div class="phone-ring">
+        <img src="pic.png" class="phone-mock" style="max-width:320px;" alt="Duuka app on phone"/>
+      </div>
+
+      <!-- RIGHT callouts (left-aligned) -->
+      <div class="fcol" style="gap:12px;">
+        <div class="fc">
+          <span class="fci">🚐</span>
+          <strong>Driver Dashboard</strong>
+          <p>Stop-by-stop navigation via Google Maps, masked customer contact, and proof of delivery captured at every door.</p>
+        </div>
+        <div class="fc-divider"></div>
+        <div class="fc">
+          <span class="fci">⚙️</span>
+          <strong>Operations Console</strong>
+          <p>Duuka's control room — products, prices, zones, slots, route builder, refund queue, live dashboards. No developer needed.</p>
+        </div>
+      </div>
+
+    </div>
+    <!-- Bottom pills -->
+    <div class="pill-row" style="justify-content:center;margin-top:18px;">
       <div class="pill">🔐 One sign-in system</div>
-      <div class="pill">🗄️ One database — all workspaces see the same data in real time</div>
+      <div class="pill">🗄️ One database — all workspaces, real time</div>
       <div class="pill">💻 No app-store download</div>
-      <div class="pill">🚫 Controlled zones &amp; scheduled slots — not a national supermarket clone</div>
+      <div class="pill">🛡️ Role enforced in the database</div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     03 · HOW IT WORKS — STEPS 1–3
-══════════════════════════ -->
+<!-- 03 STEPS 1–3 -->
 <section class="slide bg-c" id="s3">
-  <div style="width:100%; max-width:1080px;">
+  <div style="width:100%;max-width:1080px;">
     <div class="eye">Section 2 — End to end · Steps 1–3</div>
     <h2>From customer order<br/>to <span class="ac">packing floor.</span></h2>
     <div class="steps">
       <div class="step">
         <div class="sn">1</div>
-        <div class="sl">Customer places order</div>
-        <div class="sd">Browses or reorders in one tap. Cultural-name search works ("matoke" = "green banana"). Picks a real slot — full slots greyed out. Sets substitution preference. Pays via Stripe. Confirmation sent instantly.</div>
+        <div class="sl">Customer orders</div>
+        <div class="sd">Browse or reorder. Cultural-name search ("matoke" = green banana). Real slot picked — full slots greyed out. Substitution preference set. Pays via Stripe.</div>
       </div>
       <div class="step">
         <div class="sn">2</div>
         <div class="sl">Lands on ops board</div>
-        <div class="sd">Ops sees every order the moment it's placed — zone, slot, contents. Only deliverable orders appear; stock is reserved and slot capacity is enforced at checkout, not apologised for later.</div>
+        <div class="sd">Ops sees every order instantly — zone, slot, contents. Stock reserved and capacity enforced at checkout, not apologised for later.</div>
       </div>
       <div class="step">
         <div class="sn">3</div>
         <div class="sl">Picked &amp; packed</div>
-        <div class="sd">Packer works item by item. Pre-flagged shortages trigger the substitution flow. The customer's own rule decides: swap / ask first / refund — no guesswork. Bags are labelled with route and stop number.</div>
+        <div class="sd">Packer works item by item. Shortages trigger the substitution flow — customer's own rule applies. Bags labelled with route and stop number.</div>
       </div>
     </div>
     <div class="g3" style="margin-top:20px;">
       <div class="card">
-        <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--green2); margin-bottom:8px;">Substitution rule</p>
-        <p>Customer sets the rule at checkout — allow swap, ask me first, or refund. Packer follows the rule; price differences are refunded automatically. Every decision is recorded with who decided and why.</p>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green2);margin-bottom:8px;">Substitution rule</p>
+        <p>Allow swap, ask first, or refund — set at checkout. Packer follows the rule. Price differences refunded automatically.</p>
       </div>
       <div class="card">
-        <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:8px;">Availability honesty</p>
-        <p>Products show "In stock", "Low stock", or "Next shipment: date". Nothing is sold that the stock system says isn't there. Search aliases are maintained by ops — no developer needed.</p>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Availability honesty</p>
+        <p>Products show In stock / Low stock / Next shipment: date. Nothing sold that the stock system says isn't there.</p>
       </div>
       <div class="card">
-        <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--purple); margin-bottom:8px;">Payment security</p>
-        <p>Card details never touch the platform's systems — Stripe hosts the payment form, keeping compliance obligations minimal. Refunds execute automatically through Stripe from the ops queue.</p>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple);margin-bottom:8px;">Payment security</p>
+        <p>Card details never touch the platform — Stripe hosts the form. Refunds execute automatically from the ops queue.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     04 · HOW IT WORKS — STEPS 4–6 + EXCEPTIONS
-══════════════════════════ -->
+<!-- 04 STEPS 4–6 + EXCEPTIONS -->
 <section class="slide bg-d" id="s4">
-  <div style="width:100%; max-width:1080px;">
-    <div class="eye">Section 2 — End to end · Steps 4–6 &amp; exception flows</div>
+  <div style="width:100%;max-width:1080px;">
+    <div class="eye">Section 2 — End to end · Steps 4–6 &amp; exceptions</div>
     <h2>From route assignment<br/>to <span class="ac">data and decisions.</span></h2>
     <div class="steps">
       <div class="step">
         <div class="sn o">4</div>
         <div class="sl">Route assigned</div>
-        <div class="sd">Ops groups orders by zone and slot into two van routes on a map. Capacity meters keep each van within its limits. Manual at launch — optimisation arrives once real data exists. One tap publishes to the driver's phone.</div>
+        <div class="sd">Orders grouped by zone into two van routes. Capacity meters prevent overloading. One tap publishes to the driver's phone.</div>
       </div>
       <div class="step">
         <div class="sn o">5</div>
         <div class="sl">Driver delivers</div>
-        <div class="sd">Stop-by-stop navigation via Google Maps. Masked customer contact — numbers never stored on driver's phone. Proof of delivery captured at every door. Failed delivery: enforced wait, logged contact attempts, safe-drop or return with reason code.</div>
+        <div class="sd">Stop-by-stop via Google Maps. Masked customer contact. Proof of delivery at every door. Failed delivery: enforced wait, logged attempts, safe-drop or return.</div>
       </div>
       <div class="step">
         <div class="sn o">6</div>
         <div class="sl">Data feeds dashboards</div>
-        <div class="sd">Every step generates a record: what sold, where, which slot, route fullness, substitutions, failures. Dashboards turn this into decisions: restock, expand zones, reprice routes.</div>
+        <div class="sd">Every step creates a record — what sold, which zone, slot, substitutions, failures. Dashboards turn this into restock, zone and pricing decisions.</div>
       </div>
     </div>
     <div class="g3" style="margin-top:20px;">
       <div class="card hi-g" style="padding:15px 17px;">
-        <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--green2); margin-bottom:7px;">🔃 Substitution</p>
-        <p>Short item → customer's preference shown → substitute within price limit / request approval (timed window) / refund. Price difference refunded automatically. Every decision recorded.</p>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green2);margin-bottom:7px;">🔃 Substitution</p>
+        <p>Short item → customer's preference → swap / timed approval / refund. Price difference refunded. Decision recorded.</p>
       </div>
       <div class="card hi-o" style="padding:15px 17px;">
-        <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:7px;">🚪 Failed Delivery</p>
-        <p>Enforced wait + logged contact attempts → safe-drop with photo (if permitted) → or return to depot with reason code. Customer notified with redelivery options. Perishables policy applied; waste recorded.</p>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:7px;">🚪 Failed Delivery</p>
+        <p>Enforced wait + contact attempts → safe-drop with photo or return to depot with reason code. Customer notified.</p>
       </div>
       <div class="card hi-p" style="padding:15px 17px;">
-        <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--purple); margin-bottom:7px;">💷 Refund</p>
-        <p>Triggered by customer report, packing shortage or failed delivery → ops queue with evidence → approved/partial/declined within role limits → executes via Stripe → recorded against product, order and route.</p>
+        <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple);margin-bottom:7px;">💷 Refund</p>
+        <p>Customer report, shortage or failed delivery → ops queue → approved/partial/declined → Stripe executes → recorded against order and route.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     05 · DATA — THREE LAYERS
-══════════════════════════ -->
+<!-- 05 DATA — THREE LAYERS (with charts) -->
 <section class="slide bg-e" id="s5">
-  <div style="width:100%; max-width:1080px;">
-    <div class="eye">Section 3 — How data synthesises into better decisions</div>
-    <h2>Three data layers.<br/><span class="ac">Each one feeds the next.</span></h2>
-    <p class="sub">Capture everything useful from day one. Promise intelligence only when the data to power it exists. <strong>No recommendation is built until its threshold is met.</strong></p>
-    <div class="g3" style="margin-top:18px; align-items:start;">
+  <div style="width:100%;max-width:1080px;">
+    <div class="eye">Section 3 — How data drives better decisions</div>
+    <h2>Three layers.<br/><span class="ac">Each one feeds the next.</span></h2>
+    <p class="sub">Capture everything from day one. Intelligence only when the data to power it exists.</p>
+    <div class="g3" style="margin-top:16px;align-items:start;">
+      <!-- Layer 1 -->
       <div>
-        <div class="tag tl" style="margin-bottom:12px;">Layer 1 — Capture (day one)</div>
-        <div class="fi"><span class="fii">🔍</span><div><strong>Discovery</strong><span>Product views, category views, searches — including no-result searches, a direct signal of unmet demand.</span></div></div>
-        <div class="fi"><span class="fii">🛒</span><div><strong>Basket &amp; checkout</strong><span>Items added/removed, baskets abandoned, reorders. Zone check results — "we don't deliver there" is an expansion signal.</span></div></div>
-        <div class="fi"><span class="fii">📦</span><div><strong>Fulfilment</strong><span>Picks, substitutions with reasons and outcomes, stock shortages, waste recorded.</span></div></div>
-        <div class="fi"><span class="fii">🚐</span><div><strong>Delivery</strong><span>Stop timestamps, proof type, failed deliveries with reason codes, safe-drops.</span></div></div>
-        <div class="fi"><span class="fii">💬</span><div><strong>After-sales</strong><span>Issues by category, refund outcomes (approved/partial/declined), resolution times.</span></div></div>
+        <div class="tag tl" style="margin-bottom:10px;">Layer 1 — Capture (day one)</div>
+        <div class="chart-wrap" style="height:190px;"><canvas id="l1chart"></canvas></div>
+        <p style="font-size:11.5px;text-align:center;margin-top:6px;">Event categories recorded from first order</p>
       </div>
+      <!-- Layer 2 -->
       <div>
-        <div class="tag tl" style="margin-bottom:12px;">Layer 2 — Dashboards (live at launch)</div>
-        <div class="fi"><span class="fii">📍</span><div><strong>Orders per zone &amp; slot</strong><span>Where and when demand actually clusters.</span></div></div>
-        <div class="fi"><span class="fii">🚐</span><div><strong>Route density</strong><span>Stops/route, orders/van-hour, distance/stop — the main efficiency measure.</span></div></div>
-        <div class="fi"><span class="fii">🛒</span><div><strong>Basket size</strong><span>Average order value vs free-delivery threshold.</span></div></div>
-        <div class="fi"><span class="fii">📦</span><div><strong>Stock turns &amp; waste</strong><span>How fast each product sells through a shipment.</span></div></div>
-        <div class="fi"><span class="fii">⚠️</span><div><strong>Failed-delivery &amp; substitution rates</strong><span>By zone, slot and reason code. High substitution rate flags a stock-data problem.</span></div></div>
+        <div class="tag tl" style="margin-bottom:10px;">Layer 2 — Live dashboards</div>
+        <div class="chart-wrap" style="height:190px;"><canvas id="l2chart"></canvas></div>
+        <p style="font-size:11.5px;text-align:center;margin-top:6px;">Metrics live from week one</p>
       </div>
+      <!-- Layer 3 -->
       <div>
-        <div class="tag t3" style="margin-bottom:12px;">Layer 3 — Intelligence (when data is ready)</div>
+        <div class="tag t3" style="margin-bottom:10px;">Layer 3 — Intelligence (when ready)</div>
         <table class="dt">
-          <thead><tr><th>Recommendation</th><th>Data needed</th><th>From</th></tr></thead>
+          <thead><tr><th>Insight</th><th>Needs</th><th>Phase</th></tr></thead>
           <tbody>
-            <tr><td>Conversion review</td><td>Day-one views + purchases</td><td><span class="tag tl">Phase 2</span></td></tr>
-            <tr><td>Demand by zone</td><td>8–12 weeks orders/slot</td><td><span class="tag t3">Phase 3</span></td></tr>
-            <tr><td>Basket bundles</td><td>100s of completed baskets</td><td><span class="tag t3">Phase 3</span></td></tr>
-            <tr><td>Route profitability</td><td>Route history + cost inputs</td><td><span class="tag t3">Phase 3</span></td></tr>
-            <tr><td>Retention triggers</td><td>3+ months purchase history</td><td><span class="tag t3">Phase 3</span></td></tr>
+            <tr><td>Conversion review</td><td>Day-one data</td><td><span class="tag tl">2</span></td></tr>
+            <tr><td>Demand by zone</td><td>8–12 wks</td><td><span class="tag t3">3</span></td></tr>
+            <tr><td>Basket bundles</td><td>100s orders</td><td><span class="tag t3">3</span></td></tr>
+            <tr><td>Route profitability</td><td>History + costs</td><td><span class="tag t3">3</span></td></tr>
+            <tr><td>Retention triggers</td><td>3+ months</td><td><span class="tag t3">3</span></td></tr>
           </tbody>
         </table>
-        <div class="note p" style="margin-top:12px;">Every recommendation runs in "suggest only" mode alongside human decisions before any automation is enabled.</div>
+        <div class="note p" style="margin-top:10px;">Suggestions run alongside human decisions first. No automation until proven.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     06 · FEATURES — LAUNCH
-══════════════════════════ -->
+<!-- 06 LAUNCH FEATURES -->
 <section class="slide bg-f" id="s6">
-  <div style="width:100%; max-width:1080px;">
-    <div class="eye">Sections 4 &amp; 5 — Feature catalogue · Launch features</div>
-    <h2>What ships<br/><span class="ac">on day one.</span></h2>
-    <p class="sub">26 features across all four workspaces. These are the complete building blocks needed to place, pay for, pack and deliver a real order — and to see the business data in real time.</p>
-    <div class="g4" style="margin-top:18px;">
+  <div style="width:100%;max-width:1080px;">
+    <div class="eye">Section 4 — Feature catalogue</div>
+    <h2>What ships on<br/><span class="ac">launch day.</span></h2>
+    <p class="sub">19 features across four workspaces — everything needed to take a real order from placement to proof of delivery.</p>
+    <div class="g4" style="margin-top:14px;">
       <div>
-        <div class="tag tl" style="margin-bottom:12px;">Customer</div>
-        <div class="fi"><span class="fii">🗂️</span><div><strong>Catalogue</strong><span>Products with photos, provenance, availability badges, cultural-name search.</span></div></div>
-        <div class="fi"><span class="fii">🛒</span><div><strong>Basket &amp; checkout</strong><span>Basket with fee preview, slot selection, substitution preference, Stripe card payment.</span></div></div>
-        <div class="fi"><span class="fii">📡</span><div><strong>Tracking</strong><span>Status timeline. Live estimate only after route starts. Proof of delivery shown on delivery.</span></div></div>
-        <div class="fi"><span class="fii">⚠️</span><div><strong>Issue reporting</strong><span>Select items, upload photos, choose category. Routes directly to ops refund queue.</span></div></div>
-        <div class="fi"><span class="fii">👤</span><div><strong>Accounts</strong><span>Saved addresses, order history, default substitution preference, notification choices.</span></div></div>
+        <div class="tag tl" style="margin-bottom:8px;">Customer</div>
+        <ul class="fl">
+          <li class="fli g"><strong>Catalogue</strong> — browse, cultural-name search, availability</li>
+          <li class="fli g"><strong>Basket &amp; checkout</strong> — fee preview, slot, Stripe payment</li>
+          <li class="fli g"><strong>Tracking</strong> — status updates, live ETA after dispatch</li>
+          <li class="fli g"><strong>Issue reporting</strong> — photo upload, straight to ops queue</li>
+          <li class="fli g"><strong>Account</strong> — addresses, history, preferences</li>
+        </ul>
       </div>
       <div>
-        <div class="tag tl" style="margin-bottom:12px;">Fulfilment</div>
-        <div class="fi"><span class="fii">📥</span><div><strong>Goods-in</strong><span>Receive shipments with batch, condition and expiry capture. Discrepancy flags.</span></div></div>
-        <div class="fi"><span class="fii">📋</span><div><strong>Stock &amp; picking</strong><span>Shop availability is the live sum of batch quantities. Picking queue grouped by route and slot.</span></div></div>
-        <div class="fi"><span class="fii">🔃</span><div><strong>Substitution workflow</strong><span>Customer's rule shown; suggests substitutes from stock. Substitute / request approval / refund.</span></div></div>
-        <div class="fi"><span class="fii">🏷️</span><div><strong>Pack &amp; label</strong><span>Confirm packing, print labels (order, route, stop, fridge/freezer split).</span></div></div>
-        <div class="fi"><span class="fii">🚌</span><div><strong>Van load checklist</strong><span>Tick off as loaded. "Van complete" releases the route to the driver.</span></div></div>
+        <div class="tag tl" style="margin-bottom:8px;">Fulfilment</div>
+        <ul class="fl">
+          <li class="fli g"><strong>Goods-in</strong> — receive shipments, batch &amp; expiry capture</li>
+          <li class="fli g"><strong>Stock &amp; picking</strong> — live stock from batches, pick by slot</li>
+          <li class="fli g"><strong>Substitution</strong> — customer rule shown, swap / approve / refund</li>
+          <li class="fli g"><strong>Pack &amp; label</strong> — labels per stop, fridge/freezer split</li>
+          <li class="fli g"><strong>Van load</strong> — checklist, releases route to driver</li>
+        </ul>
       </div>
       <div>
-        <div class="tag tl" style="margin-bottom:12px;">Driver</div>
-        <div class="fi"><span class="fii">🗺️</span><div><strong>Route overview</strong><span>Ordered stop list, map, vehicle check-in before starting.</span></div></div>
-        <div class="fi"><span class="fii">📍</span><div><strong>Stop navigation</strong><span>One screen per stop — bag counts, notes, one-tap Google Maps, masked contact.</span></div></div>
-        <div class="fi"><span class="fii">📸</span><div><strong>Proof of delivery</strong><span>Photo, name or signature. Customer notified with proof attached.</span></div></div>
-        <div class="fi"><span class="fii">⚠️</span><div><strong>Exception recording</strong><span>Wait timer, contact attempts, safe-drop with photo or return with reason code.</span></div></div>
+        <div class="tag tl" style="margin-bottom:8px;">Driver</div>
+        <ul class="fl">
+          <li class="fli g"><strong>Route overview</strong> — ordered stop list, map, check-in</li>
+          <li class="fli g"><strong>Stop navigation</strong> — bag counts, one-tap Maps, masked contact</li>
+          <li class="fli g"><strong>Proof of delivery</strong> — photo, name or signature</li>
+          <li class="fli g"><strong>Exceptions</strong> — wait timer, safe-drop or return with reason</li>
+        </ul>
       </div>
       <div>
-        <div class="tag tl" style="margin-bottom:12px;">Operations</div>
-        <div class="fi"><span class="fii">📋</span><div><strong>Order board</strong><span>All orders by status — New → Packing → On route → Delivered / Exception.</span></div></div>
-        <div class="fi"><span class="fii">🗺️</span><div><strong>Route builder</strong><span>Map of orders by zone, two van lanes with capacity meters, drag-and-drop, publish to driver.</span></div></div>
-        <div class="fi"><span class="fii">⚙️</span><div><strong>Configuration</strong><span>Products, zones, slots, fees, drivers, vans, policies — all without a developer.</span></div></div>
-        <div class="fi"><span class="fii">💷</span><div><strong>Refund queue</strong><span>Evidence photos, approve/partial/decline with reason. Executes via Stripe automatically.</span></div></div>
-        <div class="fi"><span class="fii">📊</span><div><strong>Launch dashboard</strong><span>Six live metrics from the first order; day-one event capture running from go-live.</span></div></div>
+        <div class="tag tl" style="margin-bottom:8px;">Operations</div>
+        <ul class="fl">
+          <li class="fli g"><strong>Order board</strong> — New → Packing → On route → Delivered</li>
+          <li class="fli g"><strong>Route builder</strong> — map, two van lanes, drag-drop, publish</li>
+          <li class="fli g"><strong>Configuration</strong> — products, zones, slots, fees, policies</li>
+          <li class="fli g"><strong>Refund queue</strong> — evidence, approve/decline, Stripe auto</li>
+          <li class="fli g"><strong>Dashboard</strong> — six live metrics from first order</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     07 · FEATURES — ROADMAP
-══════════════════════════ -->
+<!-- 07 ROADMAP -->
 <section class="slide bg-e" id="s7">
-  <div style="width:100%; max-width:1080px;">
-    <div class="eye">Sections 4 &amp; 5 — Feature catalogue · Roadmap &amp; out of scope</div>
-    <h2>What comes next —<br/><span class="ac">and what will never be promised early.</span></h2>
-    <p class="sub">No feature below is built before the data and operational maturity that makes it valuable. This is a hard commitment written into the scope safeguards.</p>
-    <div class="g3" style="margin-top:18px; align-items:start;">
+  <div style="width:100%;max-width:1080px;">
+    <div class="eye">Section 5 — Roadmap &amp; scope</div>
+    <h2>What comes next —<br/><span class="ac">only when data justifies it.</span></h2>
+    <div class="g2" style="margin-top:16px;align-items:start;gap:32px;">
+      <!-- Left: phase lists -->
       <div>
-        <div class="tag t2" style="margin-bottom:12px;">Phase 2 — Retention &amp; control</div>
-        <div class="fi"><span class="fii">🔁</span><div><strong>One-tap reorder</strong><span>Recreate the last basket instantly — the single highest-value friction reducer.</span></div></div>
-        <div class="fi"><span class="fii">💾</span><div><strong>Saved named baskets</strong><span>"Weekly shop", "party order" — save and reuse common baskets.</span></div></div>
-        <div class="fi"><span class="fii">🧺</span><div><strong>Bundles &amp; accompaniments</strong><span>Manual curation first; data-driven suggestions once patterns exist.</span></div></div>
-        <div class="fi"><span class="fii">📅</span><div><strong>Pre-orders</strong><span>Reserve items from announced shipments before they arrive.</span></div></div>
-        <div class="fi"><span class="fii">⏰</span><div><strong>Expiry alerts &amp; waste reports</strong><span>Basic expiry fields exist at launch; alert dashboard in Phase 2.</span></div></div>
-        <div class="fi"><span class="fii">💰</span><div><strong>Route profitability reporting</strong><span>Needs cost inputs (fuel, driver time) plus route history.</span></div></div>
-        <div class="fi"><span class="fii">🎫</span><div><strong>Full support ticket workflow</strong><span>Replaces the simpler issues queue from launch.</span></div></div>
+        <div class="tag t2" style="margin-bottom:8px;">Phase 2 — Retention</div>
+        <ul class="fl">
+          <li class="fli o"><strong>One-tap reorder</strong> — recreate last basket instantly</li>
+          <li class="fli o"><strong>Saved baskets</strong> — "weekly shop", "party order"</li>
+          <li class="fli o"><strong>Bundles</strong> — manual curation, data-driven once patterns exist</li>
+          <li class="fli o"><strong>Pre-orders</strong> — reserve from announced shipments</li>
+          <li class="fli o"><strong>Route profitability</strong> — needs cost data plus route history</li>
+        </ul>
+        <div class="tag t3" style="margin:14px 0 8px;">Phase 3 — Scaling</div>
+        <ul class="fl">
+          <li class="fli p"><strong>Demand forecasting</strong> — after 8–12 weeks of confirmed patterns</li>
+          <li class="fli p"><strong>Basket predictions</strong> — personalised suggestions from history</li>
+          <li class="fli p"><strong>Route optimisation</strong> — auto sequencing once history exists</li>
+          <li class="fli p"><strong>Loyalty &amp; subscriptions</strong> — once repeat base is established</li>
+        </ul>
+        <div class="tag tx" style="margin:14px 0 8px;">Not at launch</div>
+        <ul class="fl">
+          <li class="fli x"><strong>Native iOS/Android</strong> — PWA now, native if traction warrants it</li>
+          <li class="fli x"><strong>Same-hour / national delivery</strong> — London only to start</li>
+        </ul>
       </div>
+      <!-- Right: bar chart + safeguards -->
       <div>
-        <div class="tag t3" style="margin-bottom:12px;">Phase 3 — Data-led scaling</div>
-        <div class="fi"><span class="fii">📈</span><div><strong>Demand &amp; zone recommendations</strong><span>When 8–12 weeks of data confirms capacity patterns across zones and slots.</span></div></div>
-        <div class="fi"><span class="fii">🔮</span><div><strong>Basket predictions &amp; retention triggers</strong><span>Personalised suggestions and overdue-customer reminders from accumulated history.</span></div></div>
-        <div class="fi"><span class="fii">🚀</span><div><strong>Dynamic route optimisation</strong><span>Automated stop sequencing once real historical route data exists.</span></div></div>
-        <div class="fi"><span class="fii">🏆</span><div><strong>Loyalty credits &amp; referrals</strong><span>Once the repeat-purchase base is established.</span></div></div>
-        <div class="fi"><span class="fii">🔄</span><div><strong>Subscriptions</strong><span>Recurring baskets for customers with predictable buying patterns.</span></div></div>
-        <div class="fi"><span class="fii">📊</span><div><strong>Demand forecasting</strong><span>Reorder suggestions driven by sales history and seasonal patterns.</span></div></div>
-      </div>
-      <div>
-        <div class="tag tx" style="margin-bottom:12px;">Out of scope</div>
-        <div class="fi"><span class="fii">📱</span><div><strong>Native iOS / Android apps</strong><span>Progressive Web App at launch. Revisit if traction justifies it — backend unchanged.</span></div></div>
-        <div class="fi"><span class="fii">⚡</span><div><strong>Rapid same-hour delivery</strong><span>Route economics must be proven on launch zones first.</span></div></div>
-        <div class="fi"><span class="fii">🇬🇧</span><div><strong>National delivery</strong><span>London-only at launch.</span></div></div>
-        <div class="note" style="margin-top:4px;">The synthesis loop: capture feeds dashboards → dashboards drive weekly human decisions → decisions generate more data → once thresholds are met, the intelligence layer turns recurring decisions into recommendations.</div>
-        <div class="tag tl" style="margin-top:16px; margin-bottom:12px;">Scope safeguards</div>
-        <div class="fi"><span class="fii">🛡️</span><div><strong>No AI before data exists</strong><span>Every recommendation type lists the data it depends on. None is promised before the threshold is met.</span></div></div>
-        <div class="fi"><span class="fii">✅</span><div><strong>Suggest-only mode first</strong><span>Every automated feature runs alongside human decisions before automation is enabled.</span></div></div>
-        <div class="fi"><span class="fii">📋</span><div><strong>Criteria agreed before each phase</strong><span>"Done" is defined in advance, not argued afterwards.</span></div></div>
+        <div class="tag tl" style="margin-bottom:8px;">Features available by phase</div>
+        <div class="chart-wrap" style="height:180px;"><canvas id="featBar"></canvas></div>
+        <div class="tag tl" style="margin:18px 0 8px;">Commitments</div>
+        <ul class="fl">
+          <li class="fli g"><strong>No AI before data</strong> — every insight lists what data it needs first</li>
+          <li class="fli g"><strong>Suggest-only first</strong> — runs alongside decisions before any automation</li>
+          <li class="fli g"><strong>"Done" defined upfront</strong> — criteria agreed before each phase starts</li>
+          <li class="fli g"><strong>No scope creep</strong> — every post-approval change priced before work starts</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     08 · TECHNICAL ARCHITECTURE
-══════════════════════════ -->
+<!-- 08 TECHNOLOGY -->
 <section class="slide bg-d" id="s8">
-  <div style="width:100%; max-width:1080px;">
-    <div class="eye">Section 6 — Technical architecture</div>
-    <h2>Proven stack. Managed platforms.<br/><span class="ac">No servers for Mosh to maintain.</span></h2>
-    <p class="sub">At two-van launch volume the total platform bill is expected in the <strong>tens of pounds per month</strong>. Both candidate hosting approaches sit within free or included tiers at launch scale.</p>
-    <div class="g2" style="align-items:start; gap:20px;">
+  <div style="width:100%;max-width:1080px;">
+    <div class="eye">Section 6 — Technology</div>
+    <h2>Built on proven platforms.<br/><span class="ac">No servers for Duuka to run.</span></h2>
+    <p class="sub">One codebase, four role-based workspaces. Total platform cost at two-van volume: <strong>tens of pounds per month.</strong></p>
+    <div class="g2" style="margin-top:16px;align-items:start;gap:32px;">
       <div>
-        <div class="fi" style="margin-bottom:9px;"><span class="fii">⚡</span><div><strong>Next.js Progressive Web App</strong><span>One codebase, four role-based workspaces, one sign-in. Installable on a phone — no app store. One thing to build, test, host and fix. Swap path: any workspace can later split into a native app without changing the backend.</span></div></div>
-        <div class="fi" style="margin-bottom:9px;"><span class="fii">🔐</span><div><strong>Firebase Auth</strong><span>Sign-in with five roles: customer, driver, packer, ops staff, owner. Each role sees only its workspace. Enforced by the database, not just hidden buttons.</span></div></div>
-        <div class="fi" style="margin-bottom:9px;"><span class="fii">🗄️</span><div><strong>Firestore (live database)</strong><span>Products, batches, stock, orders, routes, customers, configuration — all in one place. Updates reach every workspace within seconds; no page refresh needed.</span></div></div>
-        <div class="fi" style="margin-bottom:9px;"><span class="fii">⚙️</span><div><strong>Server-side logic (Node.js)</strong><span>Checkout validation, Stripe webhooks, route publication, notifications. Trusted logic that never runs on a customer's device. Role-enforced server-side under both hosting approaches.</span></div></div>
-        <div class="g2" style="margin-top:0; gap:9px;">
-          <div class="fi"><span class="fii">💳</span><div><strong>Stripe</strong><span>Payments + automatic refunds. No monthly fee — per-transaction only.</span></div></div>
-          <div class="fi"><span class="fii">🗺️</span><div><strong>Google Maps</strong><span>Address lookup, zone checks, driver navigation, route-builder map.</span></div></div>
-          <div class="fi"><span class="fii">💬</span><div><strong>WhatsApp Business</strong><span>Delivery-day updates where customers opt in.</span></div></div>
-          <div class="fi"><span class="fii">📧</span><div><strong>SendGrid</strong><span>Confirmations, receipts, refund notices. Interchangeable.</span></div></div>
-        </div>
+        <div class="tag tl" style="margin-bottom:8px;">Platform</div>
+        <ul class="fl">
+          <li class="fli g"><strong>Web app (Next.js)</strong> — four workspaces, one sign-in, installs on phone — no app store</li>
+          <li class="fli g"><strong>Role-based access</strong> — five roles enforced in the database, not just the interface</li>
+          <li class="fli g"><strong>Live database</strong> — all workspaces see the same data; updates in seconds</li>
+          <li class="fli g"><strong>Server-side logic</strong> — payments, routes, notifications run securely server-side</li>
+        </ul>
+        <div class="tag tl" style="margin-bottom:8px;margin-top:14px;">Integrations</div>
+        <ul class="fl">
+          <li class="fli g"><strong>Stripe</strong> — card payments and automatic refunds. Per-transaction, no monthly fee</li>
+          <li class="fli g"><strong>Google Maps</strong> — address lookup, zone checks, driver navigation</li>
+          <li class="fli g"><strong>WhatsApp Business</strong> — delivery-day updates where customers opt in</li>
+          <li class="fli g"><strong>Email (SendGrid)</strong> — order confirmations, receipts, refund notices</li>
+        </ul>
       </div>
       <div>
-        <div class="card hi-o" style="padding:18px 20px; margin-bottom:12px;">
-          <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:10px;">🏗️ Hosting — two approaches (confirmed in Phase 1)</p>
-          <p style="font-size:14px; line-height:1.7; margin-bottom:10px;"><strong>(a) Vercel + Next.js API routes</strong> — server logic co-located with the web app; one repository, one deploy; flat cost within plan's included usage at launch volume.</p>
-          <p style="font-size:14px; line-height:1.7;"><strong>(b) Firebase Cloud Functions</strong> — server logic inside the Firebase ecosystem alongside the database; pay-per-use within the free tier at launch volume.</p>
-          <div class="note o" style="margin-top:12px;">Functionally identical from every user's perspective. Decision based on final scope detail, current pricing and operational preference.</div>
-        </div>
-        <div class="note" style="margin-top:0;">🇬🇧 UK/EU data residency for GDPR. Daily automated backups. Customer numbers masked from drivers. Card details handled entirely by Stripe — minimal compliance obligations.</div>
-        <div class="note o" style="margin-top:9px;">📦 Data model uses conventional entities — Product, Batch, Customer, Order, Delivery Zone, Slot, Route, Stop, Van, Driver, Support Ticket. Shop stock = sum of remaining batch quantities.</div>
-        <div class="note p" style="margin-top:9px;">🔄 Swap path: business logic is a conventional Node.js layer — moving between hosting approaches, or later to a SQL database, is a bounded job, not a rebuild.</div>
+        <div class="tag tl" style="margin-bottom:8px;">Integration reach across workspaces</div>
+        <div class="chart-wrap" style="height:180px;"><canvas id="intBar"></canvas></div>
+        <div class="note" style="margin-top:14px;">🇬🇧 UK/EU data residency · daily backups · customer numbers masked from drivers · card data handled entirely by Stripe.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     09 · OPS CONFIG & PERMISSIONS
-══════════════════════════ -->
+<!-- 09 OPS CONFIG & PERMISSIONS -->
 <section class="slide bg-f" id="s9">
-  <div style="width:100%; max-width:1080px;">
-    <div class="eye">Section 7 — Operations configuration &amp; permissions</div>
-    <h2>Everything Mosh controls<br/><span class="ac">without a developer.</span></h2>
-    <p class="sub">All changes take effect on the shop immediately — no code deployment, no waiting. Permissions are enforced in the database, not just hidden buttons.</p>
-    <div class="g2" style="align-items:start; gap:20px;">
-      <div class="g2" style="margin-top:0; gap:10px;">
-        <div class="card" style="padding:15px 17px;">
-          <span style="font-size:22px; display:block; margin-bottom:8px;">🏷️</span>
-          <h3 style="font-size:14px; margin-bottom:5px;">Products &amp; Catalogue</h3>
-          <p>Add/edit products, photos, prices, alternate search names, storage type. Toggle on/off instantly. Goods-in updates stock and availability automatically.</p>
-        </div>
-        <div class="card" style="padding:15px 17px;">
-          <span style="font-size:22px; display:block; margin-bottom:8px;">📍</span>
-          <h3 style="font-size:14px; margin-bottom:5px;">Delivery Zones</h3>
-          <p>Paste a postcode list to create a zone. Set active days, fee and minimum order. Deactivating stops new orders instantly without touching existing ones.</p>
-        </div>
-        <div class="card" style="padding:15px 17px;">
-          <span style="font-size:22px; display:block; margin-bottom:8px;">🕐</span>
-          <h3 style="font-size:14px; margin-bottom:5px;">Slots &amp; Capacity</h3>
-          <p>Weekly slot templates per zone with capacity caps. Close individual dates for bank holidays or a van off the road. The shop can never oversell a slot.</p>
-        </div>
-        <div class="card" style="padding:15px 17px;">
-          <span style="font-size:22px; display:block; margin-bottom:8px;">💷</span>
-          <h3 style="font-size:14px; margin-bottom:5px;">Fees &amp; Pricing</h3>
-          <p>Zone delivery charges, free-delivery threshold, reduced grouped-slot fees, outer-zone minimum orders — all shown transparently at checkout.</p>
-        </div>
-        <div class="card" style="padding:15px 17px;">
-          <span style="font-size:22px; display:block; margin-bottom:8px;">🚐</span>
-          <h3 style="font-size:14px; margin-bottom:5px;">Drivers &amp; Vans</h3>
-          <p>Create driver accounts and set per-van capacity limits (orders, bags, stops) that feed directly into the route builder's capacity meters.</p>
-        </div>
-        <div class="card hi-o" style="padding:15px 17px;">
-          <span style="font-size:22px; display:block; margin-bottom:8px;">📋</span>
-          <h3 style="font-size:14px; margin-bottom:5px;">Policies <span class="gd">(owner only)</span></h3>
-          <p>Substitution tolerance and approval windows. Failed-delivery policy (wait time, contact attempts, safe-drop, redelivery fee). Refund approval limits per role.</p>
-        </div>
+  <div style="width:100%;max-width:1080px;">
+    <div class="eye">Section 7 — Configuration &amp; permissions</div>
+    <h2>Duuka controls everything<br/><span class="ac">without a developer.</span></h2>
+    <p class="sub">All changes take effect on the shop immediately. Permissions enforced in the database.</p>
+    <div class="g2" style="margin-top:16px;align-items:start;gap:32px;">
+      <div>
+        <div class="tag tl" style="margin-bottom:8px;">What Duuka can configure</div>
+        <ul class="fl">
+          <li class="fli g"><strong>Products</strong> — add, edit, toggle on/off; goods-in updates stock instantly</li>
+          <li class="fli g"><strong>Delivery zones</strong> — paste postcodes, set days, fee &amp; minimum order</li>
+          <li class="fli g"><strong>Slots &amp; capacity</strong> — weekly templates per zone; no slot can be oversold</li>
+          <li class="fli g"><strong>Fees &amp; pricing</strong> — delivery charge, free-delivery threshold, grouped discounts</li>
+          <li class="fli g"><strong>Drivers &amp; vans</strong> — driver accounts with per-van capacity limits</li>
+          <li class="fli o"><strong>Policies (owner only)</strong> — substitution rules, failed-delivery handling, refund limits</li>
+        </ul>
+        <div class="note" style="margin-top:12px;">Owner is the only role that can set policies and manage accounts — financial control stays with Duuka.</div>
       </div>
       <div>
         <div class="perm">
-          <div class="perm-h"><span>Capability</span><span>Owner</span><span>Ops Staff</span><span>Packer</span><span>Driver</span></div>
-          <div class="perm-r"><span>Dashboards &amp; finance figures</span><span class="y">✓ Full</span><span class="lm">Configurable</span><span class="n">—</span><span class="n">—</span></div>
+          <div class="perm-h"><span>Capability</span><span>Owner</span><span>Ops</span><span>Packer</span><span>Driver</span></div>
+          <div class="perm-r"><span>Dashboards &amp; financials</span><span class="y">✓ Full</span><span class="lm">Config.</span><span class="n">—</span><span class="n">—</span></div>
           <div class="perm-r"><span>Products, prices, zones, slots</span><span class="y">✓</span><span class="y">✓</span><span class="n">—</span><span class="n">—</span></div>
-          <div class="perm-r"><span>Substitution &amp; refund policies</span><span class="y">✓</span><span class="n">—</span><span class="n">—</span><span class="n">—</span></div>
-          <div class="perm-r"><span>Approve refunds</span><span class="y">Any amount</span><span class="lm">Up to set limit</span><span class="n">—</span><span class="n">—</span></div>
+          <div class="perm-r"><span>Policies &amp; refund rules</span><span class="y">✓</span><span class="n">—</span><span class="n">—</span><span class="n">—</span></div>
+          <div class="perm-r"><span>Approve refunds</span><span class="y">Any amount</span><span class="lm">Up to limit</span><span class="n">—</span><span class="n">—</span></div>
           <div class="perm-r"><span>Build &amp; publish routes</span><span class="y">✓</span><span class="y">✓</span><span class="n">—</span><span class="n">—</span></div>
           <div class="perm-r"><span>Picking, packing, goods-in</span><span class="y">✓</span><span class="y">✓</span><span class="y">✓</span><span class="n">—</span></div>
-          <div class="perm-r"><span>Manage staff &amp; driver accounts</span><span class="y">✓</span><span class="n">—</span><span class="n">—</span><span class="n">—</span></div>
-          <div class="perm-r"><span>Own route &amp; deliveries only</span><span class="n">—</span><span class="n">—</span><span class="n">—</span><span class="y">✓</span></div>
+          <div class="perm-r"><span>Manage staff accounts</span><span class="y">✓</span><span class="n">—</span><span class="n">—</span><span class="n">—</span></div>
+          <div class="perm-r"><span>Own route &amp; deliveries</span><span class="n">—</span><span class="n">—</span><span class="n">—</span><span class="y">✓</span></div>
         </div>
-        <div class="note"  style="margin-top:10px;">Owner is the only role that can change policies and manage accounts — financial control stays with Mosh.</div>
-        <div class="note o" style="margin-top:8px;">Ops staff refund limit is set by the owner. Refunds exceeding that limit escalate to the owner automatically.</div>
+        <div class="note o" style="margin-top:10px;">Ops refund limit is set by the owner. Amounts above that escalate automatically.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     10 · DELIVERY PLAN
-══════════════════════════ -->
+<!-- 10 DELIVERY PLAN (Gantt chart) -->
 <section class="slide bg-a" id="s10">
-  <div style="width:100%; max-width:1080px;">
+  <div style="width:100%;max-width:1080px;">
     <div class="eye">Section 9 — Delivery plan</div>
     <h2>Four phases.<br/><span class="ac">Signed off before each begins.</span></h2>
-    <p class="sub">Acceptance criteria are agreed before development starts — "done" is defined in advance. Costs are placeholders until the decision gate conversation.</p>
-    <div style="margin-top:16px;">
-      <div class="ph-row">
-        <div><div class="tag tl">Phase 1</div><div class="ph-name">Scoping &amp; Design</div><div class="ph-bar" style="background:var(--green2); width:22%;"></div></div>
-        <div class="ph-desc">Policies agreed (zones, slots, substitution, failed delivery, refunds). Wireframes for all key screens. Final data model. Document moves to "agreed" status. <strong>Acceptance:</strong> Mosh signs off policies, screen designs and the Launch feature list.</div>
-        <div class="ph-dur">[2–3 weeks]</div>
-      </div>
-      <div class="ph-row">
-        <div><div class="tag tl">Phase 2</div><div class="ph-name">Launch MVP</div><div class="ph-bar" style="background:var(--green2); width:74%;"></div></div>
-        <div class="ph-desc">All 26 Launch features: shop, checkout, payments, packing, routes, driver app, refunds, configuration, dashboard, event capture. <strong>Acceptance:</strong> A real end-to-end order — placed, paid, packed, routed, delivered with proof — in a live pilot week with agreed pass marks (zero overbooked slots, all orders traceable). <strong>Dependencies:</strong> Stripe account, product data &amp; images, WhatsApp approval, locked policies, two driver phones.</div>
-        <div class="ph-dur">[8–10 weeks]</div>
-      </div>
-      <div class="ph-row">
-        <div><div class="tag t2">Phase 3</div><div class="ph-name">Retention &amp; Control</div><div class="ph-bar" style="background:var(--gold); width:46%;"></div></div>
-        <div class="ph-desc">Reorders, saved baskets, bundles, pre-orders, stock alerts, waste reports, supplier records, ticket workflow, route reporting. <strong>Acceptance:</strong> Reorder features measurably used against an agreed target; stock alerts firing on real expiry data.</div>
-        <div class="ph-dur">[4–6 weeks]</div>
-      </div>
-      <div class="ph-row">
-        <div><div class="tag t3">Phase 4</div><div class="ph-name">Data-led Scaling</div><div class="ph-bar" style="background:var(--purple); width:100%;"></div></div>
-        <div class="ph-desc">Demand forecasting, basket predictions, retention triggers, route optimisation, loyalty, subscriptions — scoped and priced per item only when data thresholds are met. Every recommendation must beat the manual decision it replaces.</div>
-        <div class="ph-dur">Ongoing</div>
-      </div>
-    </div>
-    <div class="g3" style="margin-top:14px;">
-      <div class="note">🧪 <strong>Testing:</strong> Developer testing throughout → internal → friends &amp; family → one live zone → full launch zones. Phase 3+ features verified on real data before customers see them.</div>
-      <div class="note o">🔧 <strong>Support A — Fix only:</strong> bug fixes + platform updates + monitoring of payments and notifications with agreed response times for order-blocking issues.</div>
-      <div class="note p">📈 <strong>Support B — Fix + improve:</strong> everything in A plus a monthly improvement allocation. <strong>Support C:</strong> ad hoc day-rate as needed.</div>
+    <p class="sub">"Done" defined before development starts. Costs are placeholders until the decision gate.</p>
+    <div class="chart-wrap" style="height:210px;margin-top:18px;"><canvas id="ganttChart"></canvas></div>
+    <div class="g4" style="margin-top:12px;">
+      <div class="note"><strong>Phase 1</strong> — Scoping &amp; sign-off. <em style="color:var(--green2);">2–3 wks</em></div>
+      <div class="note o"><strong>Phase 2</strong> — Full 19-feature MVP. Live pilot delivery. <em style="color:var(--gold);">8–10 wks</em></div>
+      <div class="note p"><strong>Phase 3</strong> — Retention: reorders, bundles, alerts. <em style="color:var(--purple);">4–6 wks</em></div>
+      <div class="note"><strong>Phase 4</strong> — Forecasting, loyalty, subscriptions. <em>When data is ready.</em></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     11 · DECISION GATE
-══════════════════════════ -->
+<!-- 11 DECISION GATE -->
 <section class="slide bg-b" id="s11">
-  <div style="width:100%; max-width:960px;">
+  <div style="width:100%;max-width:960px;">
     <div class="eye">Section 13 — Decision gate</div>
     <h2>Nothing starts until<br/><span class="ac">five things are agreed.</span></h2>
-    <p class="sub">Approval of this document moves the project into Phase 1. Any change after approval is handled as an explicit scope change — priced and agreed before work proceeds.</p>
+    <p class="sub">Approving this document moves the project straight into Phase 1.</p>
     <div class="dg">
-      <div class="dg-item">
-        <div class="dg-n">1</div>
-        <div><strong>Operating model sign-off</strong><span>One app, four workspaces — all operating assumptions confirmed by Mosh.</span></div>
-      </div>
-      <div class="dg-item">
-        <div class="dg-n">2</div>
-        <div><strong>Launch feature list confirmed</strong><span>Everything tagged Launch in Section 5. Nothing tagged Phase 2 or later is included in the build fee.</span></div>
-      </div>
-      <div class="dg-item">
-        <div class="dg-n">3</div>
-        <div><strong>Phased roadmap &amp; dependencies agreed</strong><span>Mosh confirms who supplies: product data and images, zone/slot policies, Stripe account, WhatsApp account, van capacities, driver details. Stripe and WhatsApp approvals have lead times — start early.</span></div>
-      </div>
-      <div class="dg-item">
-        <div class="dg-n">4</div>
-        <div><strong>Six discovery blockers answered</strong><span>(1) Catalogue &amp; stock arrival pattern · (2) Storage and packing site location · (3) Launch postcodes and delivery slots · (4) Van capacity and operating constraints · (5) Fee and minimum-order logic · (6) Day-to-day ownership of operations, customer support and financial reconciliation.</span></div>
-      </div>
-      <div class="dg-item">
-        <div class="dg-n">5</div>
-        <div><strong>Commercial proposal agreed</strong><span>Cost placeholders [£X,XXX] replaced with figures; engagement terms signed. Phase 1 then begins immediately.</span></div>
-      </div>
-    </div>
-    <div class="g3" style="margin-top:16px;">
-      <div class="note">🛡️ No AI or automated decisions before data &amp; policies exist. No city-wide delivery promise before route economics are proven. Product compliance stays with Mosh.</div>
-      <div class="note o">📋 Measurable acceptance criteria agreed before each phase begins — "done" is defined in advance, not argued afterwards.</div>
-      <div class="note p">🔒 Every change after approval is handled as an explicit scope change, priced and agreed before any work proceeds.</div>
+      <div class="dg-item"><div class="dg-n">1</div><div><strong>Operating model confirmed</strong><span>One app, four workspaces — assumptions signed off by Duuka.</span></div></div>
+      <div class="dg-item"><div class="dg-n">2</div><div><strong>Launch feature list locked</strong><span>Everything in Section 4. Phase 2+ features are not in the build fee.</span></div></div>
+      <div class="dg-item"><div class="dg-n">3</div><div><strong>Duuka inputs confirmed</strong><span>Product data, policies, Stripe &amp; WhatsApp accounts, van capacities — start Stripe/WhatsApp early.</span></div></div>
+      <div class="dg-item"><div class="dg-n">4</div><div><strong>Discovery questions answered</strong><span>Stock pattern · Storage site · Launch postcodes · Slot caps · Fee structure · Ops lead identified.</span></div></div>
+      <div class="dg-item"><div class="dg-n">5</div><div><strong>Commercial terms agreed</strong><span>Placeholders replaced with figures; terms signed. Phase 1 begins immediately after.</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════
-     12 · RESPONSIBILITIES & NEXT STEPS
-══════════════════════════ -->
+<!-- 12 RESPONSIBILITIES & NEXT STEPS -->
 <section class="slide bg-c" id="s12">
-  <div style="width:100%; max-width:1080px;">
+  <div style="width:100%;max-width:1080px;">
     <div class="eye">Section 12 — Responsibilities &amp; next steps</div>
     <h2>Who supplies what —<br/><span class="ac">and what happens next.</span></h2>
-    <p class="sub">Supply dependencies are documented so delays are visible. The plan moves when Mosh's inputs are ready.</p>
-    <div class="g2" style="align-items:start; gap:20px;">
+    <p class="sub">Supply dependencies documented so delays are visible. Plan moves when Duuka's inputs are ready.</p>
+    <div class="g2" style="align-items:start;gap:20px;">
       <div>
         <div class="resp">
-          <div class="resp-h"><span>Item</span><span>Responsible</span><span>Notes</span></div>
-          <div class="resp-r"><span>Product data, alternate names, prices, pack sizes</span><span>Mosh</span><span>Blocks catalogue build</span></div>
-          <div class="resp-r"><span>Product photography</span><span>Mosh</span><span>Phone photos acceptable with a guide</span></div>
-          <div class="resp-r"><span>Delivery, substitution &amp; refund policies</span><span>Mosh decides</span><span>GlobalSolutions advises &amp; encodes</span></div>
-          <div class="resp-r"><span>Stripe account &amp; business verification</span><span>Mosh (GS assists)</span><span>Can take days — start early</span></div>
-          <div class="resp-r"><span>WhatsApp Business account</span><span>Mosh (GS assists)</span><span>Approval lead time applies</span></div>
-          <div class="resp-r"><span>Van capacities &amp; driver details</span><span>Mosh</span><span>Blocks route builder config</span></div>
-          <div class="resp-r"><span>Import / product compliance</span><span>Mosh</span><span>Outside the software build</span></div>
+          <div class="resp-h"><span>Item</span><span>Owner</span><span>Note</span></div>
+          <div class="resp-r"><span>Product data, names, prices</span><span>Duuka</span><span>Blocks catalogue</span></div>
+          <div class="resp-r"><span>Product photography</span><span>Duuka</span><span>Phone photos fine</span></div>
+          <div class="resp-r"><span>Delivery, sub &amp; refund policies</span><span>Duuka decides</span><span>GS advises &amp; encodes</span></div>
+          <div class="resp-r"><span>Stripe account</span><span>Duuka (GS assists)</span><span>Start early</span></div>
+          <div class="resp-r"><span>WhatsApp Business account</span><span>Duuka (GS assists)</span><span>Lead time applies</span></div>
+          <div class="resp-r"><span>Van capacities &amp; driver details</span><span>Duuka</span><span>Blocks route config</span></div>
+          <div class="resp-r"><span>Product compliance</span><span>Duuka</span><span>Outside software build</span></div>
           <div class="resp-r"><span>Platform build, hosting, security</span><span>GlobalSolutions</span><span>Per this scope</span></div>
-          <div class="resp-r"><span>Acceptance sign-off per phase</span><span>Mosh</span><span>Against criteria in Section 9</span></div>
+          <div class="resp-r"><span>Phase sign-off</span><span>Duuka</span><span>Against agreed criteria</span></div>
         </div>
       </div>
       <div>
-        <div class="card hi-g" style="padding:20px 22px; margin-bottom:12px;">
-          <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--green2); margin-bottom:12px;">▶ Next steps</p>
-          <div class="fi" style="margin-bottom:8px; background:transparent; border-color:var(--green2);"><span class="fii">✅</span><div><strong>Mosh reviews and approves this document</strong><span>Sections 1–13, including the Launch feature list and the phased roadmap.</span></div></div>
-          <div class="fi" style="margin-bottom:8px;"><span class="fii">💬</span><div><strong>Decision-gate conversation</strong><span>Replace cost placeholders with figures. Answer the six discovery blockers. Agree engagement terms.</span></div></div>
-          <div class="fi" style="margin-bottom:8px;"><span class="fii">📋</span><div><strong>Phase 1 begins</strong><span>Discovery sessions, policy agreement, wireframes, finalised data model — 2–3 weeks.</span></div></div>
-          <div class="fi" style="margin-bottom:8px;"><span class="fii">🚀</span><div><strong>Phase 2 build starts</strong><span>All 26 Launch features. 8–10 weeks to a live pilot week on a real zone.</span></div></div>
+        <div class="card hi-g" style="padding:16px 20px;margin-bottom:12px;">
+          <p style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green2);margin-bottom:10px;">Next steps</p>
+          <ul class="fl">
+            <li class="fli g"><strong>1. Duuka reviews &amp; approves</strong> — features and roadmap confirmed</li>
+            <li class="fli g"><strong>2. Decision gate</strong> — replace placeholders, answer discovery questions, sign terms</li>
+            <li class="fli g"><strong>3. Phase 1 begins</strong> — scoping, wireframes, data model (2–3 weeks)</li>
+            <li class="fli g"><strong>4. Phase 2 build</strong> — 19 features, 8–10 weeks to live pilot delivery</li>
+          </ul>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <div class="chip">📩 support.globalsolutions@gmail.com</div>
           <div class="chip">🗓️ July 2026</div>
         </div>
-        <div class="note" style="margin-top:10px;">Figures marked [£X,XXX] are placeholders pending the decision-gate conversation. All costs are agreed and signed off before each phase begins.</div>
+        <div class="note" style="margin-top:10px;">[£X,XXX] figures are placeholders — confirmed at the decision gate before each phase begins.</div>
       </div>
     </div>
   </div>
@@ -838,7 +682,9 @@ html.light .th { left: 15px; }
 </div>
 <div id="khint">← → keys · T = theme</div>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script>
+/* ── SLIDE ENGINE ── */
 const slides=Array.from(document.querySelectorAll('.slide'));
 const total=slides.length;
 let cur=0,busy=false;
@@ -895,19 +741,183 @@ document.addEventListener('touchend',e=>{
   if(Math.abs(dx)>46)dx<0?go(cur+1,'fwd'):go(cur-1,'back');
 },{passive:true});
 ui();
+
+/* ── THEME ── */
 const html=document.documentElement;
 const tbtn=document.getElementById('tbtn');
 const tic=document.getElementById('tic');
 const tlb=document.getElementById('tlb');
 let dark=true;
+const charts=[];
+function chartColors(){
+  return dark
+    ? {text:'#8EAD99',title:'#F2F7F4',grid:'rgba(255,255,255,0.07)'}
+    : {text:'#4A6E5A',title:'#0F1A14',grid:'rgba(0,0,0,0.07)'};
+}
+function refreshCharts(){
+  const c=chartColors();
+  charts.forEach(ch=>{
+    if(!ch) return;
+    if(ch.options.scales){
+      Object.values(ch.options.scales).forEach(s=>{
+        if(s.ticks) s.ticks.color=c.text;
+        if(s.grid)  s.grid.color=c.grid;
+        if(s.title) s.title.color=c.text;
+      });
+    }
+    if(ch.options.plugins?.legend?.labels) ch.options.plugins.legend.labels.color=c.text;
+    if(ch.options.plugins?.title) ch.options.plugins.title.color=c.text;
+    ch.update('none');
+  });
+}
 function theme(){
   if(dark){html.classList.remove('light');tic.textContent='🌙';tlb.textContent='Dark';}
-  else{html.classList.add('light');tic.textContent='☀️';tlb.textContent='Light';}
+  else    {html.classList.add('light');  tic.textContent='☀️';tlb.textContent='Light';}
+  refreshCharts();
 }
 tbtn.addEventListener('click',()=>{dark=!dark;theme();});
 document.addEventListener('keydown',e=>{
   if((e.key==='t'||e.key==='T')&&e.target===document.body){dark=!dark;theme();}
 });
+
+/* ── CHARTS ── */
+const C=chartColors();
+
+/* Slide 5 — Layer 1 doughnut */
+charts.push(new Chart(document.getElementById('l1chart'),{
+  type:'doughnut',
+  data:{
+    labels:['Discovery','Basket & orders','Fulfilment','Delivery','After-sales'],
+    datasets:[{
+      data:[30,25,20,15,10],
+      backgroundColor:['#25A865','#1A7A4A','#D4A017','#A890FF','#5B8FD0'],
+      borderWidth:0,
+      hoverOffset:7
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,cutout:'60%',
+    plugins:{
+      legend:{position:'right',labels:{color:C.text,font:{size:11},padding:8,boxWidth:10,usePointStyle:true}},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.raw}% of events`}}
+    }
+  }
+}));
+
+/* Slide 5 — Layer 2 horizontal bar */
+charts.push(new Chart(document.getElementById('l2chart'),{
+  type:'bar',
+  data:{
+    labels:['Orders/zone','Route fill','Basket value','Stock turns','Issue rate'],
+    datasets:[{
+      data:[100,100,100,90,80],
+      backgroundColor:['rgba(37,168,101,.85)','rgba(37,168,101,.7)','rgba(212,160,23,.85)','rgba(212,160,23,.7)','rgba(168,144,255,.85)'],
+      borderRadius:5,
+      borderWidth:0
+    }]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:()=>' Live from week one'}}
+    },
+    scales:{
+      x:{display:false,max:110,grid:{display:false}},
+      y:{grid:{display:false},ticks:{color:C.text,font:{size:11}}}
+    }
+  }
+}));
+
+/* Slide 7 — Features by phase bar */
+charts.push(new Chart(document.getElementById('featBar'),{
+  type:'bar',
+  data:{
+    labels:['Launch','Phase 2','Phase 3','Out of scope'],
+    datasets:[{
+      data:[19,5,4,2],
+      backgroundColor:['rgba(37,168,101,.85)','rgba(212,160,23,.85)','rgba(168,144,255,.85)','rgba(142,173,153,.35)'],
+      borderRadius:7,borderWidth:0
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.raw} features`}}
+    },
+    scales:{
+      x:{grid:{display:false},ticks:{color:C.text,font:{size:12}}},
+      y:{grid:{color:C.grid},ticks:{color:C.text,font:{size:11},stepSize:5},beginAtZero:true}
+    }
+  }
+}));
+
+/* Slide 8 — Integration reach horizontal bar */
+charts.push(new Chart(document.getElementById('intBar'),{
+  type:'bar',
+  data:{
+    labels:['Stripe','Firebase','Google Maps','SendGrid','WhatsApp'],
+    datasets:[{
+      data:[4,4,3,4,2],
+      backgroundColor:['rgba(37,168,101,.85)','rgba(212,160,23,.85)','rgba(37,168,101,.7)','rgba(168,144,255,.8)','rgba(37,168,101,.6)'],
+      borderRadius:6,borderWidth:0
+    }]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.raw} of 4 workspaces`}}
+    },
+    scales:{
+      x:{max:4,display:false,grid:{display:false}},
+      y:{grid:{display:false},ticks:{color:C.text,font:{size:12,weight:'600'}}}
+    }
+  }
+}));
+
+/* Slide 10 — Gantt */
+charts.push(new Chart(document.getElementById('ganttChart'),{
+  type:'bar',
+  data:{
+    labels:['Phase 1 · Scoping','Phase 2 · Launch MVP','Phase 3 · Retention','Phase 4 · Scaling'],
+    datasets:[
+      {data:[0,2,12,18],backgroundColor:'transparent',borderWidth:0},
+      {
+        data:[3,10,7,8],
+        backgroundColor:['rgba(37,168,101,.9)','rgba(37,168,101,.75)','rgba(212,160,23,.85)','rgba(168,144,255,.85)'],
+        borderRadius:6,borderSkipped:false,borderWidth:0
+      }
+    ]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        callbacks:{
+          label:(ctx)=>{
+            if(ctx.datasetIndex===0) return null;
+            return [' 2–3 weeks',' 8–10 weeks',' 4–6 weeks',' Ongoing →'][ctx.dataIndex];
+          }
+        }
+      }
+    },
+    scales:{
+      x:{
+        stacked:true,max:26,
+        grid:{color:C.grid},
+        ticks:{color:C.text,font:{size:11},callback:v=>v===0?'Start':`Wk ${v}`}
+      },
+      y:{
+        stacked:true,
+        grid:{display:false},
+        ticks:{color:C.title,font:{size:12,weight:'700'}}
+      }
+    }
+  }
+}));
 </script>
 </body>
 </html>
